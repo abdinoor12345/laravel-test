@@ -1,62 +1,118 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+🛍️ Laravel AJAX Product Manager
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+A simple Laravel + AJAX CRUD application for managing products.
+It demonstrates Create, Read, Update, Delete (CRUD) operations using jQuery AJAX, Bootstrap, and Eloquent ORM — without any page reloads.
 
-## About Laravel
+📂 Project Structure
+laravel-ajax-products/
+├── app/
+│   └── Http/
+│       └── Controllers/
+│           └── ProductController.php
+├── resources/
+│   └── views/
+│       └── products/
+│           └── index.blade.php
+├── public/
+│   └── (Bootstrap & jQuery loaded via CDN)
+├── routes/
+│   └── web.php
+├── database/
+│   └── migrations/
+│       └── 2025_10_17_000000_create_products_table.php
+├── app/
+│   └── Models/
+│       └── Product.php
+├── README.md
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+⚙️ Requirements
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+PHP ≥ 8.0
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+Composer
 
-## Learning Laravel
+Laravel 10+
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+MySQL or SQLite
 
-You may also try the [Laravel Bootcamp](https://bootcamp.laravel.com), where you will be guided through building a modern Laravel application from scratch.
+Web server (Apache, Nginx, or Laravel’s built-in server)
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+🚀 Installation Steps
 
-## Laravel Sponsors
+Extract the ZIP into your web server directory (e.g., htdocs or laragon/www).
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+Open the terminal in the project root and run:
 
-### Premium Partners
+composer install
+cp .env.example .env
+php artisan key:generate
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
 
-## Contributing
+Configure your .env file with your database credentials:
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+DB_DATABASE=laravel_ajax_products
+DB_USERNAME=root
+DB_PASSWORD=
 
-## Code of Conduct
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+Run migrations:
 
-## Security Vulnerabilities
+php artisan migrate
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
 
-## License
+Start the Laravel server:
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
-# laravel-test
+php artisan serve
+
+
+Visit:
+👉 http://localhost:8000/
+
+🧠 Features
+Feature	Description
+Add Product	Submit product name, quantity, and price using AJAX
+Edit Product	Click "Edit" → fills the form for updating
+Delete Product	Removes the item via AJAX without reloading
+Dynamic Table	Updates instantly using updateTable() function
+Auto Sum Total	Calculates the sum of all product total values
+Bootstrap Alerts	Displays success/error messages for every action
+📜 Routes Used
+Method	URI	Action	Description
+GET	/products	ProductController@index	Show products page
+POST	/products	ProductController@store	Add product
+PUT	/products/{id}	ProductController@update	Update product
+DELETE	/products/{id}	ProductController@destroy	Delete product
+🧩 AJAX Workflow
+
+User submits form → jQuery sends AJAX request (POST or PUT)
+
+Laravel validates & saves data → returns JSON (success, items, message)
+
+JavaScript updates the table via updateTable()
+
+Bootstrap alert displays confirmation message
+
+🧾 Example Products (for testing)
+Product Name	Quantity	Price	Total
+Laptop	2	45000	90000
+Smartphone	5	22000	110000
+Keyboard	10	1200	12000
+💬 Messages Displayed in UI
+
+✅ "Product added successfully!"
+
+🔄 "Product updated successfully!"
+
+❌ "Product deleted successfully!"
+
+⚠️ "Something went wrong. Please check your inputs."
+
+📧 Notes
+
+All actions happen dynamically without refreshing the page.
+
+Bootstrap alerts disappear automatically after 3 seconds.
+
+The total product value is computed automatically (quantity * price).
+
+No extra setup or edits are required — extract and run.
