@@ -50,7 +50,7 @@ php artisan key:generate
 
 Configure your .env file with your database credentials:
 
-DB_DATABASE=laravel_ajax_products
+DB_DATABASE=laravel_products
 DB_USERNAME=root
 DB_PASSWORD=
 
